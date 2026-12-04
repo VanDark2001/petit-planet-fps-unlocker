@@ -1,19 +1,20 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-set CSC=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+set "CSC=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 if not exist "%CSC%" (
-  echo 找不到 csc.exe
+  echo csc.exe not found at %CSC%
   pause
   exit /b 1
 )
-"%CSC%" /nologo /target:winexe /platform:x64 /codepage:65001 ^
-  /win32manifest:app.manifest /win32icon:app.ico ^
-  /out:PetitPlanetFPS.exe src\FpsUnlocker.cs /r:System.Windows.Forms.dll /r:System.Drawing.dll
+"%CSC%" /nologo /target:winexe /platform:x64 /codepage:65001 /win32manifest:app.manifest /win32icon:icon.ico /out:PetitPlanetFPS.exe src\FpsUnlocker.cs /r:System.Windows.Forms.dll /r:System.Drawing.dll
 if errorlevel 1 (
-  echo 编译失败（如果 exe 正在运行，先关掉它）
+  echo BUILD FAILED. If PetitPlanetFPS.exe is running, close it and try again.
   pause
   exit /b 1
 )
-echo 编译成功: PetitPlanetFPS.exe
+echo.
+echo BUILD SUCCEEDED: PetitPlanetFPS.exe
+echo SHA256 of your build:
+certutil -hashfile PetitPlanetFPS.exe SHA256
 pause

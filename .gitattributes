@@ -1,0 +1,4 @@
+# Batch files must keep CRLF line endings, including in GitHub zip downloads.
+# With LF endings cmd.exe misparses scripts, especially on DBCS code pages (Korean, Japanese, Chinese).
+*.cmd text eol=crlf
+*.bat text eol=crlf
