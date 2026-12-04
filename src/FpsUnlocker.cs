@@ -855,7 +855,7 @@ namespace PetitPlanetFps
                     return;
                 }
 
-                // 没有任务时退回 runas（可能触发 SmartScreen，建议先运行 免UAC启动.cmd 安装任务）
+                // 没有任务时退回 runas（可能触发 SmartScreen，建议先运行 初始化.cmd 安装任务）
                 try
                 {
                     ProcessStartInfo psi = new ProcessStartInfo(Application.ExecutablePath);
@@ -872,7 +872,7 @@ namespace PetitPlanetFps
                 }
                 catch
                 {
-                    MessageBox.Show("需要管理员权限。请先运行一次「免UAC启动.cmd」安装计划任务。");
+                    MessageBox.Show("需要管理员权限。请先运行一次「初始化.cmd」安装计划任务。");
                 }
                 return;
             }
